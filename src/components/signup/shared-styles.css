@@ -1,0 +1,199 @@
+/* Shared Signup Step Styles */
+
+/* Buttons with solid colors - NO GRADIENTS */
+.btn-primary-shared {
+  padding: 0.75rem 2rem;
+  background-color: var(--primary-600, #2563eb);
+  color: white;
+  font-weight: 600;
+  border-radius: 12px;
+  border: none;
+  outline: none;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.btn-primary-shared:hover:not(:disabled) {
+  background-color: var(--primary-700, #1d4ed8);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+.btn-primary-shared:focus {
+  outline: 2px solid var(--primary-600, #2563eb);
+  outline-offset: 2px;
+}
+
+.btn-primary-shared:disabled {
+  cursor: not-allowed;
+  background-color: var(--neutral-300, #d1d5db);
+  transform: none;
+  box-shadow: none;
+}
+
+.btn-secondary-shared {
+  padding: 0.75rem 1.5rem;
+  background-color: transparent;
+  border: 1px solid var(--neutral-200, #e5e7eb);
+  color: var(--neutral-600, #4b5563);
+  font-weight: 600;
+  border-radius: 12px;
+  outline: none;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.btn-secondary-shared:hover {
+  background-color: var(--neutral-50, #f8fafc);
+  border-color: var(--neutral-300, #d1d5db);
+  color: var(--neutral-800, #1f2937);
+  transform: translateY(-1px);
+}
+
+.btn-secondary-shared:focus {
+  outline: 2px solid var(--neutral-600, #4b5563);
+  outline-offset: 2px;
+}
+
+.btn-small-shared {
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border-radius: 12px;
+  border: none;
+  outline: none;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  background-color: var(--primary-600, #2563eb);
+  color: white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.btn-small-shared:hover {
+  background-color: var(--primary-700, #1d4ed8);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(37, 99, 235, 0.3);
+}
+
+.btn-small-shared:focus {
+  outline: 2px solid var(--primary-600, #2563eb);
+  outline-offset: 1px;
+}
+
+/* Form Input Styles */
+.form-input-shared {
+  border-radius: 12px;
+  border: 1px solid var(--neutral-200, #e5e7eb);
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  transition: all 0.3s ease;
+  background: white;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.form-input-shared:focus {
+  border-color: var(--primary-600, #2563eb);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+  outline: none;
+  transform: translateY(-1px);
+}
+
+/* Weekday Container with Box Shadow */
+.weekday-container {
+  background-color: white;
+  border: 1px solid var(--neutral-200, #e5e7eb);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Service Section Differentiation - NO GRADIENTS */
+.service-lunch {
+  background-color: var(--warning-50, #fefce8);
+  border: 1px solid var(--warning-500, #f59e0b);
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  margin-top: 1rem;
+}
+
+.service-dinner {
+  background-color: var(--primary-50, #eff6ff);
+  border: 1px solid var(--primary-600, #2563eb);
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  margin-top: 1rem;
+}
+
+/* Enhanced Form Elements */
+.form-input {
+  border-radius: 12px;
+  border: 1px solid var(--neutral-200, #e5e7eb);
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  transition: all 0.3s ease;
+  background: white;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.form-input:focus {
+  border-color: var(--primary-600, #2563eb);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+  outline: none;
+  transform: translateY(-1px);
+}
+
+/* Enhanced Time and Select inputs */
+input[type="time"], 
+select {
+  appearance: none;
+  background-image: none;
+}
+
+select {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+  background-position: right 0.5rem center;
+  background-repeat: no-repeat;
+  background-size: 1.5em 1.5em;
+  padding-right: 2.5rem;
+}
+
+.service-inactive {
+  opacity: 0.6;
+  filter: grayscale(1);
+}
+
+/* Loading Spinner */
+.loading-spinner {
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid white;
+  border-top: 2px solid transparent;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Fade In Animation */
+.fade-in-up {
+  animation: fadeInUp 0.5s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

@@ -1,0 +1,4 @@
+id,code,name,logo,address,phone,email,taxRate,currency,isActive
+1,GK001,The Gourmet Kitchen,/logos/gourmet-kitchen.png,123 Main Street Anytown USA,(555) 123-4567,info@gourmetkitchen.com,8.5,USD,true
+2,PP002,Pasta Paradise,/logos/pasta-paradise.png,456 Elm Avenue Somewhere USA,(555) 987-6543,info@pastaparadise.com,7.25,USD,true
+3,SS003,Sushi Sensation,/logos/sushi-sensation.png,789 Oak Boulevard Elsewhere USA,(555) 456-7890,info@sushisensation.com,9.0,USD,true

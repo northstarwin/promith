@@ -1,0 +1,224 @@
+{
+  "prep_item_recipes": [
+    {
+      "id": 1,
+      "prep_item_id": 1,
+      "prep_item_name": "Marinated Chicken Breast",
+      "ingredients": [
+        {
+          "id": 1,
+          "raw_material_id": 1,
+          "material_name": "Chicken Breast",
+          "material_code": "CHK001",
+          "quantity_required": 5.0,
+          "unit": "kg",
+          "preparation_notes": "Cut into 200g portions, trim excess fat",
+          "order_in_recipe": 1,
+          "is_primary_ingredient": true,
+          "cost_contribution": 42.50,
+          "waste_percentage": 0.05
+        },
+        {
+          "id": 2,
+          "raw_material_id": 5,
+          "material_name": "Olive Oil",
+          "material_code": "OIL001",
+          "quantity_required": 0.1,
+          "unit": "liters",
+          "preparation_notes": "For marination base",
+          "order_in_recipe": 2,
+          "is_primary_ingredient": false,
+          "cost_contribution": 1.20,
+          "waste_percentage": 0.0
+        },
+        {
+          "id": 3,
+          "raw_material_id": 6,
+          "material_name": "Garlic",
+          "material_code": "VEG001",
+          "quantity_required": 0.05,
+          "unit": "kg",
+          "preparation_notes": "Minced finely, no large pieces",
+          "order_in_recipe": 3,
+          "is_primary_ingredient": false,
+          "cost_contribution": 0.225,
+          "waste_percentage": 0.1
+        },
+        {
+          "id": 4,
+          "raw_material_id": 7,
+          "material_name": "Italian Herbs Mix",
+          "material_code": "SPJ001",
+          "quantity_required": 0.02,
+          "unit": "kg",
+          "preparation_notes": "Distribute evenly through marinade",
+          "order_in_recipe": 4,
+          "is_primary_ingredient": false,
+          "cost_contribution": 0.50,
+          "waste_percentage": 0.0
+        },
+        {
+          "id": 5,
+          "raw_material_id": 8,
+          "material_name": "Sea Salt",
+          "material_code": "SAL001",
+          "quantity_required": 0.01,
+          "unit": "kg",
+          "preparation_notes": "Add to taste, enhance flavors",
+          "order_in_recipe": 5,
+          "is_primary_ingredient": false,
+          "cost_contribution": 0.025,
+          "waste_percentage": 0.0
+        }
+      ],
+      "total_ingredient_cost": 44.45,
+      "total_yield": "5.0 kg",
+      "cost_per_kg": 8.89
+    },
+    {
+      "id": 2,
+      "prep_item_id": 2,
+      "prep_item_name": "Herb Infused Olive Oil",
+      "ingredients": [
+        {
+          "id": 6,
+          "raw_material_id": 5,
+          "material_name": "Olive Oil",
+          "material_code": "OIL001",
+          "quantity_required": 0.5,
+          "unit": "liters",
+          "preparation_notes": "Use extra virgin quality for best flavor",
+          "order_in_recipe": 1,
+          "is_primary_ingredient": true,
+          "cost_contribution": 6.00,
+          "waste_percentage": 0.0
+        },
+        {
+          "id": 7,
+          "raw_material_id": 7,
+          "material_name": "Italian Herbs Mix",
+          "material_code": "SPJ001",
+          "quantity_required": 0.01,
+          "unit": "kg",
+          "preparation_notes": "Allow to infuse for full flavor extraction",
+          "order_in_recipe": 2,
+          "is_primary_ingredient": false,
+          "cost_contribution": 0.25,
+          "waste_percentage": 0.0
+        },
+        {
+          "id": 8,
+          "raw_material_id": 6,
+          "material_name": "Garlic",
+          "material_code": "VEG001",
+          "quantity_required": 0.02,
+          "unit": "kg",
+          "preparation_notes": "Fresh garlic, minced very fine for smooth oil",
+          "order_in_recipe": 3,
+          "is_primary_ingredient": false,
+          "cost_contribution": 0.09,
+          "waste_percentage": 0.05
+        }
+      ],
+      "total_ingredient_cost": 6.34,
+      "total_yield": "0.5 liters",
+      "cost_per_liter": 12.68
+    },
+    {
+      "id": 3,
+      "prep_item_id": 3,
+      "prep_item_name": "Pizza Base Ready",
+      "ingredients": [
+        {
+          "id": 9,
+          "raw_material_id": 2,
+          "material_name": "Pizza Dough",
+          "material_code": "DOU001",
+          "quantity_required": 3.0,
+          "unit": "kg",
+          "preparation_notes": "Divide into 300g portions for uniform base size",
+          "order_in_recipe": 1,
+          "is_primary_ingredient": true,
+          "cost_contribution": 10.50,
+          "waste_percentage": 0.02
+        }
+      ],
+      "total_ingredient_cost": 10.50,
+      "total_yield": "10 pieces",
+      "cost_per_piece": 1.05
+    },
+    {
+      "id": 4,
+      "prep_item_id": 4,
+      "prep_item_name": "Shredded Mozzarella Mix",
+      "ingredients": [
+        {
+          "id": 10,
+          "raw_material_id": 3,
+          "material_name": "Mozzarella Cheese",
+          "material_code": "CHE001",
+          "quantity_required": 3.0,
+          "unit": "kg",
+          "preparation_notes": "Shred to 3-4mm thickness for optimal melting",
+          "order_in_recipe": 1,
+          "is_primary_ingredient": true,
+          "cost_contribution": 45.00,
+          "waste_percentage": 0.03
+        }
+      ],
+      "total_ingredient_cost": 45.00,
+      "total_yield": "3.0 kg",
+      "cost_per_kg": 15.00
+    },
+    {
+      "id": 5,
+      "prep_item_id": 5,
+      "prep_item_name": "Garlic Herb Butter",
+      "ingredients": [
+        {
+          "id": 11,
+          "raw_material_id": 6,
+          "material_name": "Garlic",
+          "material_code": "VEG001",
+          "quantity_required": 0.05,
+          "unit": "kg",
+          "preparation_notes": "Roast until soft and sweet, then mash to paste",
+          "order_in_recipe": 1,
+          "is_primary_ingredient": false,
+          "cost_contribution": 0.225,
+          "waste_percentage": 0.05
+        },
+        {
+          "id": 12,
+          "raw_material_id": 7,
+          "material_name": "Italian Herbs Mix",
+          "material_code": "SPJ001",
+          "quantity_required": 0.03,
+          "unit": "kg",
+          "preparation_notes": "Use fresh herbs when possible, dried as backup",
+          "order_in_recipe": 2,
+          "is_primary_ingredient": false,
+          "cost_contribution": 0.75,
+          "waste_percentage": 0.0
+        },
+        {
+          "id": 13,
+          "raw_material_id": 8,
+          "material_name": "Sea Salt",
+          "material_code": "SAL001",
+          "quantity_required": 0.005,
+          "unit": "kg",
+          "preparation_notes": "Season to taste, enhances herb flavors",
+          "order_in_recipe": 3,
+          "is_primary_ingredient": false,
+          "cost_contribution": 0.0125,
+          "waste_percentage": 0.0
+        }
+      ],
+      "total_ingredient_cost": 0.9875,
+      "total_yield": "1.0 kg",
+      "cost_per_kg": 0.99,
+      "note": "Butter cost not included in raw materials - typically sourced separately as finished ingredient"
+    }
+  ]
+}

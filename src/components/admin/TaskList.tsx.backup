@@ -1,0 +1,473 @@
+import React from "react";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import {
+  Pencil,
+  Trash2,
+  CheckCircle,
+  Clock,
+  MoreHorizontal,
+  Camera,
+  Video,
+  FileImage,
+  FileVideo,
+  MessageSquare
+} from "lucide-react";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Task } from "@/types";
+
+interface TaskListProps {
+  tasks: Task[];
+  getStaffMember: (id: string) => any;
+  getCategoryIcon: (category: string) => JSX.Element;
+  getStatusBadge: (status: string) => JSX.Element;
+  setCurrentTask: (task: Task) => void;
+  setIsEditTaskDialogOpen: (open: boolean) => void;
+  setIsDeleteTaskDialogOpen: (open: boolean) => void;
+  handleMarkAsCompleted: (taskId: string) => void;
+  handleMarkAsInProgress: (taskId: string) => void;
+  hideAdminActions?: boolean; // New prop to hide admin actions for staff
+  onTaskClick?: (task: Task) => void; // Custom click handler for tasks
+  showSubmissionDetails?: boolean; // New prop to show submission media indicators
+}
+
+const TaskList: React.FC<TaskListProps> = ({
+  tasks,
+  getStaffMember,
+  getCategoryIcon,
+  getStatusBadge,
+  setCurrentTask,
+  setIsEditTaskDialogOpen,
+  setIsDeleteTaskDialogOpen,
+  handleMarkAsCompleted,
+  handleMarkAsInProgress,
+  hideAdminActions = false, // Default to false for admin side
+  onTaskClick, // Custom click handler
+  showSubmissionDetails = false, // Default to false
+}) => {
+  return (
+    <>
+      {/* Desktop/Tablet Table View (md and up) */}
+      <Card className="hidden md:block">
+        <CardContent className="p-0">
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead className="min-w-[250px]">Task</TableHead>
+                <TableHead className="min-w-[150px]">Assigned To</TableHead>
+                <TableHead className="min-w-[100px]">Status</TableHead>
+                {showSubmissionDetails && <TableHead className="min-w-[200px]">Submitted</TableHead>}
+                <TableHead className="text-right min-w-[80px]">Actions</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+const TaskList: React.FC<TaskListProps> = ({
+  tasks,
+  getStaffMember,
+  getCategoryIcon,
+  getStatusBadge,
+  setCurrentTask,
+  setIsEditTaskDialogOpen,
+  setIsDeleteTaskDialogOpen,
+  handleMarkAsCompleted,
+  handleMarkAsInProgress,
+  hideAdminActions = false,
+  onTaskClick,
+  showSubmissionDetails = false,
+}) => {
+  return (
+    <>
+      {/* Desktop/Tablet Table View (lg and up) */}
+      <Card className="hidden lg:block">
+        <CardContent className="p-0">
+          <div className="overflow-x-auto">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead className="min-w-[280px]">Task</TableHead>
+                  <TableHead className="min-w-[180px]">Assigned To</TableHead>
+                  <TableHead className="min-w-[120px]">Status</TableHead>
+                  {showSubmissionDetails && <TableHead className="min-w-[220px]">Submitted</TableHead>}
+                  <TableHead className="text-right min-w-[100px]">Actions</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {tasks.length === 0 ? (
+                  <TableRow>
+                    <TableCell colSpan={showSubmissionDetails ? 5 : 4} className="text-center py-12 text-muted-foreground">
+                      <div className="flex flex-col items-center gap-2">
+                        <div className="text-4xl">📋</div>
+                        <div className="text-lg font-medium">No tasks found</div>
+                        <div className="text-sm">Tasks will appear here when available</div>
+                      </div>
+                    </TableCell>
+                  </TableRow>
+                ) : (
+                  tasks.map((task) => {
+                    const staffMember = task.assignedTo && task.assignedTo.length > 0 ? getStaffMember(task.assignedTo[0]) : null;
+                    return (
+                      <TableRow
+                        key={task.id}
+                        className="cursor-pointer hover:bg-muted/50 transition-colors"
+                        onClick={() => {
+                          if (onTaskClick) {
+                            onTaskClick(task);
+                          } else {
+                            setCurrentTask(task);
+                            setIsEditTaskDialogOpen(true);
+                          }
+                        }}
+                      >
+                        <TableCell>
+                          <div className="flex items-center gap-3">
+                            <div className="bg-primary/10 p-2 rounded-full flex-shrink-0">
+                              {getCategoryIcon(task.category)}
+                            </div>
+                            <div className="min-w-0">
+                              <div className="font-medium text-sm lg:text-base truncate">{task.title}</div>
+                              <div className="text-xs text-muted-foreground line-clamp-2 max-w-[250px]">
+                                {task.description}
+                              </div>
+                              {task.days && task.days.length > 0 && (
+                                <div className="flex flex-wrap gap-1 mt-1">
+                                  {task.days.slice(0, 3).map(day => (
+                                    <span key={day} className="text-xs bg-blue-50 text-blue-700 px-1.5 py-0.5 rounded">
+                                      {day.slice(0, 3)}
+                                    </span>
+                                  ))}
+                                  {task.days.length > 3 && (
+                                    <span className="text-xs text-muted-foreground">+{task.days.length - 3}</span>
+                                  )}
+                                </div>
+                              )}
+                            </div>
+                          </div>
+                        </TableCell>
+                        <TableCell>
+                          {task.status === "done" && task.completedBy ? (
+                            <div className="flex items-center gap-2">
+                              <Avatar className="h-7 w-7 flex-shrink-0">
+                                <AvatarFallback className="text-xs">
+                                  {getStaffMember(task.completedBy)?.name.split(" ").map(n => n[0]).join("") || "?"}
+                                </AvatarFallback>
+                              </Avatar>
+                              <div className="min-w-0">
+                                <div className="text-sm font-medium truncate">{getStaffMember(task.completedBy)?.name || "Unknown"}</div>
+                                <div className="text-xs text-muted-foreground">Completed by</div>
+                              </div>
+                            </div>
+                          ) : task.status === "submitted" && task.submittedBy ? (
+                            <div className="flex items-center gap-2">
+                              <Avatar className="h-7 w-7 flex-shrink-0">
+                                <AvatarFallback className="text-xs">
+                                  {getStaffMember(task.submittedBy)?.name.split(" ").map(n => n[0]).join("") || "?"}
+                                </AvatarFallback>
+                              </Avatar>
+                              <div className="min-w-0">
+                                <div className="text-sm font-medium truncate">{getStaffMember(task.submittedBy)?.name || "Unknown"}</div>
+                                <div className="text-xs text-muted-foreground">Submitted for review</div>
+                              </div>
+                            </div>
+                          ) : staffMember ? (
+                            <div className="flex items-center gap-2">
+                              <Avatar className="h-7 w-7 flex-shrink-0">
+                                <AvatarFallback className="text-xs">
+                                  {staffMember.name.split(" ").map(n => n[0]).join("")}
+                                </AvatarFallback>
+                              </Avatar>
+                              <div className="text-sm font-medium truncate">{staffMember.name}</div>
+                            </div>
+                          ) : (
+                            <span className="text-sm text-muted-foreground">Unassigned</span>
+                          )}
+                        </TableCell>
+                        <TableCell>{getStatusBadge(task.status)}</TableCell>
+                        {showSubmissionDetails && (
+                          <TableCell>
+                            <div className="space-y-2">
+                              <div className="flex items-center gap-1 flex-wrap">
+                                {task.submissionImages && task.submissionImages.length > 0 && (
+                                  <div className="flex items-center gap-1 bg-blue-50 text-blue-700 px-2 py-1 rounded-md text-xs">
+                                    <Camera className="h-3 w-3" />
+                                    {task.submissionImages.length}
+                                  </div>
+                                )}
+                                {task.submissionVideos && task.submissionVideos.length > 0 && (
+                                  <div className="flex items-center gap-1 bg-purple-50 text-purple-700 px-2 py-1 rounded-md text-xs">
+                                    <Video className="h-3 w-3" />
+                                    {task.submissionVideos.length}
+                                  </div>
+                                )}
+                                {task.submissionNotes && (
+                                  <div className="flex items-center gap-1 bg-green-50 text-green-700 px-2 py-1 rounded-md text-xs">
+                                    <MessageSquare className="h-3 w-3" />
+                                    Notes
+                                  </div>
+                                )}
+                              </div>
+                              {task.submittedAt && (
+                                <div className="text-xs text-muted-foreground">
+                                  {new Date(task.submittedAt).toLocaleDateString()} at {new Date(task.submittedAt).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })}
+                                </div>
+                              )}
+                            </div>
+                          </TableCell>
+                        )}
+                        <TableCell className="text-right">
+                          <DropdownMenu>
+                            <DropdownMenuTrigger asChild>
+                              <Button
+                                variant="ghost"
+                                size="icon"
+                                onClick={(e) => e.stopPropagation()}
+                                className="h-8 w-8"
+                              >
+                                <MoreHorizontal className="h-4 w-4" />
+                              </Button>
+                            </DropdownMenuTrigger>
+                            <DropdownMenuContent align="end">
+                              <DropdownMenuLabel>Actions</DropdownMenuLabel>
+                              <DropdownMenuSeparator />
+                              {!hideAdminActions && (
+                                <DropdownMenuItem
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    setCurrentTask(task);
+                                    setIsEditTaskDialogOpen(true);
+                                  }}
+                                >
+                                  <Pencil className="mr-2 h-4 w-4" />
+                                  Edit
+                                </DropdownMenuItem>
+                              )}
+                              {!hideAdminActions && (
+                                <>
+                                  <DropdownMenuSeparator />
+                                  <DropdownMenuItem
+                                    className="text-destructive"
+                                    onClick={(e) => {
+                                      e.stopPropagation();
+                                      setCurrentTask(task);
+                                      setIsDeleteTaskDialogOpen(true);
+                                    }}
+                                  >
+                                    <Trash2 className="mr-2 h-4 w-4" />
+                                    Delete
+                                  </DropdownMenuItem>
+                                </>
+                              )}
+                            </DropdownMenuContent>
+                          </DropdownMenu>
+                        </TableCell>
+                      </TableRow>
+                    );
+                  })
+                )}
+              </TableBody>
+            </Table>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Mobile/Small Tablet Card View (below lg) */}
+      <div className="lg:hidden space-y-3">
+        {tasks.length === 0 ? (
+          <Card>
+            <CardContent className="p-8">
+              <div className="text-center text-muted-foreground">
+                <div className="text-4xl mb-4">📋</div>
+                <div className="text-lg font-medium mb-2">No tasks found</div>
+                <div className="text-sm">Tasks will appear here when available</div>
+              </div>
+            </CardContent>
+          </Card>
+        ) : (
+          tasks.map((task) => {
+            const staffMember = task.assignedTo && task.assignedTo.length > 0 ? getStaffMember(task.assignedTo[0]) : null;
+            return (
+              <Card 
+                key={task.id} 
+                className="cursor-pointer hover:shadow-md transition-all duration-200 border-l-4 border-l-primary/20 hover:border-l-primary/60"
+                onClick={() => {
+                  if (onTaskClick) {
+                    onTaskClick(task);
+                  } else {
+                    setCurrentTask(task);
+                    setIsEditTaskDialogOpen(true);
+                  }
+                }}
+              >
+                <CardContent className="p-4">
+                  {/* Header with Title and Status */}
+                  <div className="flex items-start justify-between gap-3 mb-3">
+                    <div className="flex items-start gap-3 min-w-0 flex-1">
+                      <div className="bg-primary/10 p-2 rounded-full flex-shrink-0">
+                        {getCategoryIcon(task.category)}
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <h3 className="font-medium text-sm sm:text-base line-clamp-2 mb-1">{task.title}</h3>
+                        <p className="text-xs sm:text-sm text-muted-foreground line-clamp-2 mb-2">
+                          {task.description}
+                        </p>
+                        {/* Days Tags */}
+                        {task.days && task.days.length > 0 && (
+                          <div className="flex flex-wrap gap-1 mb-2">
+                            {task.days.map(day => (
+                              <span key={day} className="text-xs bg-blue-50 text-blue-700 px-2 py-1 rounded-full">
+                                {day.slice(0, 3)}
+                              </span>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-2 flex-shrink-0">
+                      {getStatusBadge(task.status)}
+                      <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            onClick={(e) => e.stopPropagation()}
+                            className="h-8 w-8"
+                          >
+                            <MoreHorizontal className="h-4 w-4" />
+                          </Button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent align="end">
+                          <DropdownMenuLabel>Actions</DropdownMenuLabel>
+                          <DropdownMenuSeparator />
+                          {!hideAdminActions && (
+                            <DropdownMenuItem
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setCurrentTask(task);
+                                setIsEditTaskDialogOpen(true);
+                              }}
+                            >
+                              <Pencil className="mr-2 h-4 w-4" />
+                              Edit
+                            </DropdownMenuItem>
+                          )}
+                          {!hideAdminActions && (
+                            <>
+                              <DropdownMenuSeparator />
+                              <DropdownMenuItem
+                                className="text-destructive"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  setCurrentTask(task);
+                                  setIsDeleteTaskDialogOpen(true);
+                                }}
+                              >
+                                <Trash2 className="mr-2 h-4 w-4" />
+                                Delete
+                              </DropdownMenuItem>
+                            </>
+                          )}
+                        </DropdownMenuContent>
+                      </DropdownMenu>
+                    </div>
+                  </div>
+
+                  {/* Assignment Information */}
+                  <div className="mb-3">
+                    <div className="text-xs font-medium text-muted-foreground mb-1">Assigned To:</div>
+                    {task.status === "done" && task.completedBy ? (
+                      <div className="flex items-center gap-2">
+                        <Avatar className="h-6 w-6 flex-shrink-0">
+                          <AvatarFallback className="text-xs">
+                            {getStaffMember(task.completedBy)?.name.split(" ").map(n => n[0]).join("") || "?"}
+                          </AvatarFallback>
+                        </Avatar>
+                        <div className="min-w-0">
+                          <div className="text-sm font-medium truncate">{getStaffMember(task.completedBy)?.name || "Unknown"}</div>
+                          <div className="text-xs text-green-600">✓ Completed by</div>
+                        </div>
+                      </div>
+                    ) : task.status === "submitted" && task.submittedBy ? (
+                      <div className="flex items-center gap-2">
+                        <Avatar className="h-6 w-6 flex-shrink-0">
+                          <AvatarFallback className="text-xs">
+                            {getStaffMember(task.submittedBy)?.name.split(" ").map(n => n[0]).join("") || "?"}
+                          </AvatarFallback>
+                        </Avatar>
+                        <div className="min-w-0">
+                          <div className="text-sm font-medium truncate">{getStaffMember(task.submittedBy)?.name || "Unknown"}</div>
+                          <div className="text-xs text-orange-600">📋 Submitted for review</div>
+                        </div>
+                      </div>
+                    ) : staffMember ? (
+                      <div className="flex items-center gap-2">
+                        <Avatar className="h-6 w-6 flex-shrink-0">
+                          <AvatarFallback className="text-xs">
+                            {staffMember.name.split(" ").map(n => n[0]).join("")}
+                          </AvatarFallback>
+                        </Avatar>
+                        <div className="text-sm font-medium truncate">{staffMember.name}</div>
+                      </div>
+                    ) : (
+                      <div className="text-sm text-muted-foreground italic">Unassigned</div>
+                    )}
+                  </div>
+
+                  {/* Submission Details for Mobile */}
+                  {showSubmissionDetails && (task.submissionImages?.length > 0 || task.submissionVideos?.length > 0 || task.submissionNotes) && (
+                    <div className="border-t pt-3">
+                      <div className="text-xs font-medium text-muted-foreground mb-2">Submission Details:</div>
+                      <div className="space-y-2">
+                        <div className="flex items-center gap-2 flex-wrap">
+                          {task.submissionImages && task.submissionImages.length > 0 && (
+                            <div className="flex items-center gap-1 bg-blue-50 text-blue-700 px-2 py-1 rounded-md text-xs">
+                              <Camera className="h-3 w-3" />
+                              {task.submissionImages.length} photo{task.submissionImages.length !== 1 ? 's' : ''}
+                            </div>
+                          )}
+                          {task.submissionVideos && task.submissionVideos.length > 0 && (
+                            <div className="flex items-center gap-1 bg-purple-50 text-purple-700 px-2 py-1 rounded-md text-xs">
+                              <Video className="h-3 w-3" />
+                              {task.submissionVideos.length} video{task.submissionVideos.length !== 1 ? 's' : ''}
+                            </div>
+                          )}
+                          {task.submissionNotes && (
+                            <div className="flex items-center gap-1 bg-green-50 text-green-700 px-2 py-1 rounded-md text-xs">
+                              <MessageSquare className="h-3 w-3" />
+                              Notes attached
+                            </div>
+                          )}
+                        </div>
+                        {task.submittedAt && (
+                          <div className="text-xs text-muted-foreground">
+                            Submitted {new Date(task.submittedAt).toLocaleDateString()} at {new Date(task.submittedAt).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })}
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  )}
+                </CardContent>
+              </Card>
+            );
+          })
+        )}
+      </div>
+    </>
+  );
+};
+
+export default TaskList;

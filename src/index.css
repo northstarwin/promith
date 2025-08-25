@@ -1,0 +1,190 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 14% 98%;
+    --foreground: 0 0% 17%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 17%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 17%;
+
+    --primary: 210 100% 82%;
+    --primary-foreground: 0 0% 17%;
+
+    --secondary: 345 69% 83%;
+    --secondary-foreground: 0 0% 17%;
+
+    --muted: 220 25% 96%;
+    --muted-foreground: 0 0% 48%;
+
+    --accent: 345 69% 83%;
+    --accent-foreground: 0 0% 17%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 14% 91%;
+    --input: 220 14% 91%;
+    --ring: 210 100% 82%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 215 23% 30%;
+    --sidebar-foreground: 0 0% 99%;
+    --sidebar-primary: 210 100% 82%;
+    --sidebar-primary-foreground: 0 0% 17%;
+    --sidebar-accent: 215 23% 35%;
+    --sidebar-accent-foreground: 0 0% 99%;
+    --sidebar-border: 215 23% 35%;
+    --sidebar-ring: 210 100% 82%;
+  }
+
+  .dark {
+    --background: 215 32% 17%;
+    --foreground: 210 20% 98%;
+
+    --card: 215 28% 20%;
+    --card-foreground: 210 20% 98%;
+
+    --popover: 215 28% 20%;
+    --popover-foreground: 210 20% 98%;
+
+    --primary: 204 70% 53%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 6 78% 57%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 215 25% 30%;
+    --muted-foreground: 215 16% 80%;
+
+    --accent: 210 70% 35%;
+    --accent-foreground: 210 20% 98%;
+
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 210 20% 98%;
+
+    --border: 215 25% 27%;
+    --input: 215 25% 27%;
+    --ring: 204 70% 53%;
+
+    --sidebar-background: 215 32% 17%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 204 70% 53%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 215 25% 27%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 215 25% 27%;
+    --sidebar-ring: 204 70% 53%;
+  }
+}
+
+/* Professional Scrollbar Styles */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.2);
+  border-radius: 3px;
+  transition: background-color 0.2s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.4);
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Firefox scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--muted-foreground) / 0.2) transparent;
+}
+
+/* Smooth scrolling behavior */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Hide scrollbar on mobile and tablet while keeping functionality */
+@media (max-width: 1024px) {
+  ::-webkit-scrollbar {
+    width: 0px;
+    height: 0px;
+  }
+  
+  * {
+    scrollbar-width: none;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  /* Orientation toggle for the whole app */
+  #promith-orientation-wrapper {
+    transition: transform 0.5s ease;
+  }
+
+  /* When in landscape orientation mode, rotate the entire app without clipping */
+  html.orientation-landscape,
+  html.orientation-landscape body {
+    height: 100%;
+    overflow: hidden; /* prevent double scrollbars while rotated */
+  }
+
+  html.orientation-landscape #promith-orientation-wrapper {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vh;   /* swap viewport dimensions */
+    height: 100vw;
+    transform: rotate(90deg) translateY(-100%);
+    transform-origin: top left;
+    overflow: auto;  /* allow scrolling inside the rotated app */
+    -webkit-overflow-scrolling: touch; /* smooth scrolling on iOS */
+  }
+
+  /* Hide scrollbar on small screens only */
+  .scrollbar-hide-mobile {
+    overflow-x: auto;
+  }
+  
+  @media (min-width: 1024px) {
+    .scrollbar-hide-mobile {
+      overflow-x: visible;
+    }
+  }
+
+  /* Hide scrollbar completely while keeping functionality */
+  .scrollbar-hide {
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* Internet Explorer 10+ */
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none; /* WebKit */
+  }
+}

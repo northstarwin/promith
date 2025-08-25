@@ -1,0 +1,183 @@
+{
+  "inventory_status": {
+    "last_updated": "2025-08-12T15:30:00Z",
+    "summary": {
+      "total_materials": 8,
+      "critical_count": 1,
+      "low_count": 2,
+      "normal_count": 4,
+      "overstocked_count": 1
+    },
+    "critical_items": [
+      {
+        "material_id": 7,
+        "material_name": "Italian Herbs Mix",
+        "material_code": "SPJ001",
+        "current_stock": 0.1,
+        "minimum_stock": 0.1,
+        "unit": "kg",
+        "avg_daily_usage": 0.08,
+        "days_until_reorder": 0,
+        "status": "CRITICAL",
+        "action_required": "IMMEDIATE REORDER",
+        "supplier": "Spice Masters Ltd",
+        "last_order_date": "2025-07-15",
+        "estimated_cost": 25.00
+      }
+    ],
+    "low_items": [
+      {
+        "material_id": 6,
+        "material_name": "Garlic",
+        "material_code": "VEG001",
+        "current_stock": 0.8,
+        "minimum_stock": 0.5,
+        "unit": "kg",
+        "avg_daily_usage": 0.15,
+        "days_until_reorder": 2,
+        "status": "LOW",
+        "action_required": "ORDER WITHIN 2 DAYS",
+        "supplier": "Farm Fresh Produce",
+        "last_order_date": "2025-08-08",
+        "estimated_cost": 4.50
+      },
+      {
+        "material_id": 5,
+        "material_name": "Olive Oil",
+        "material_code": "OIL001",
+        "current_stock": 2.5,
+        "minimum_stock": 1.0,
+        "unit": "liters",
+        "avg_daily_usage": 0.3,
+        "days_until_reorder": 5,
+        "status": "LOW",
+        "action_required": "ORDER WITHIN WEEK",
+        "supplier": "Mediterranean Foods",
+        "last_order_date": "2025-08-05",
+        "estimated_cost": 12.00
+      }
+    ],
+    "normal_items": [
+      {
+        "material_id": 1,
+        "material_name": "Chicken Breast",
+        "material_code": "CHK001",
+        "current_stock": 25.0,
+        "minimum_stock": 5.0,
+        "unit": "kg",
+        "avg_daily_usage": 2.5,
+        "days_until_reorder": 8,
+        "status": "NORMAL"
+      },
+      {
+        "material_id": 3,
+        "material_name": "Mozzarella Cheese",
+        "material_code": "CHE001",
+        "current_stock": 10.0,
+        "minimum_stock": 2.0,
+        "unit": "kg",
+        "avg_daily_usage": 1.2,
+        "days_until_reorder": 7,
+        "status": "NORMAL"
+      },
+      {
+        "material_id": 4,
+        "material_name": "Tomato Sauce",
+        "material_code": "SAU001",
+        "current_stock": 8.0,
+        "minimum_stock": 2.0,
+        "unit": "liters",
+        "avg_daily_usage": 0.8,
+        "days_until_reorder": 8,
+        "status": "NORMAL"
+      },
+      {
+        "material_id": 8,
+        "material_name": "Sea Salt",
+        "material_code": "SAL001",
+        "current_stock": 1.0,
+        "minimum_stock": 0.2,
+        "unit": "kg",
+        "avg_daily_usage": 0.02,
+        "days_until_reorder": 40,
+        "status": "NORMAL"
+      }
+    ],
+    "overstocked_items": [
+      {
+        "material_id": 2,
+        "material_name": "Pizza Dough",
+        "material_code": "DOU001",
+        "current_stock": 20.0,
+        "minimum_stock": 5.0,
+        "maximum_stock": 30.0,
+        "unit": "kg",
+        "avg_daily_usage": 1.5,
+        "days_until_reorder": 10,
+        "status": "NORMAL",
+        "note": "Above optimal level but within maximum"
+      }
+    ],
+    "alerts": [
+      {
+        "type": "CRITICAL_STOCK",
+        "message": "Italian Herbs Mix (SPJ001) is at critical stock level - immediate reorder required",
+        "priority": "HIGH",
+        "created_at": "2025-08-12T15:30:00Z"
+      },
+      {
+        "type": "LOW_STOCK",
+        "message": "Garlic (VEG001) stock is low - order within 2 days",
+        "priority": "MEDIUM",
+        "created_at": "2025-08-12T15:30:00Z"
+      },
+      {
+        "type": "LOW_STOCK",
+        "message": "Olive Oil (OIL001) stock is low - order within week",
+        "priority": "MEDIUM",
+        "created_at": "2025-08-12T15:30:00Z"
+      },
+      {
+        "type": "EXPIRY_WARNING",
+        "message": "Chicken Breast batch CHK-001-120825 expires in 2 days",
+        "priority": "MEDIUM",
+        "created_at": "2025-08-12T15:30:00Z"
+      },
+      {
+        "type": "EXPIRY_WARNING",
+        "message": "Pizza Base Ready batch PIZ-003-120825 expires tomorrow",
+        "priority": "HIGH",
+        "created_at": "2025-08-12T15:30:00Z"
+      }
+    ],
+    "reorder_suggestions": [
+      {
+        "material_name": "Italian Herbs Mix",
+        "material_code": "SPJ001",
+        "suggested_quantity": 1.0,
+        "unit": "kg",
+        "estimated_cost": 25.00,
+        "supplier": "Spice Masters Ltd",
+        "urgency": "IMMEDIATE"
+      },
+      {
+        "material_name": "Garlic",
+        "material_code": "VEG001",
+        "suggested_quantity": 2.0,
+        "unit": "kg",
+        "estimated_cost": 9.00,
+        "supplier": "Farm Fresh Produce",
+        "urgency": "THIS_WEEK"
+      },
+      {
+        "material_name": "Olive Oil",
+        "material_code": "OIL001",
+        "suggested_quantity": 3.0,
+        "unit": "liters",
+        "estimated_cost": 36.00,
+        "supplier": "Mediterranean Foods",
+        "urgency": "THIS_WEEK"
+      }
+    ]
+  }
+}

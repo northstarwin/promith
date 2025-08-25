@@ -1,0 +1,10 @@
+id,name,email,phone,restaurant_id,restaurant_name,role,position,pin,status,hireDate,performance,accessLevel
+1,Michael Rodriguez,michael.r@restaurant.com,(555) 123-4567,1,The Gourmet Kitchen,waiter,Head Waiter,1234,active,2022-03-15,92,limited
+2,Jennifer Smith,jennifer.s@restaurant.com,(555) 234-5678,1,The Gourmet Kitchen,waiter,Waiter,2345,active,2022-05-20,78,limited
+3,Robert Johnson,robert.j@restaurant.com,(555) 567-8901,1,The Gourmet Kitchen,manager,Floor Manager,5678,active,2021-06-15,95,full
+4,Admin User,admin@restaurant.com,(555) 123-0000,0,All Restaurants,admin,System Admin,0000,active,2020-01-01,100,full
+5,Maria Lopez,maria.l@restaurant.com,(555) 456-7890,1,The Gourmet Kitchen,chef,Head Chef,4567,active,2021-11-05,88,limited
+6,David Chen,david.c@restaurant.com,(555) 345-6789,2,Pasta Paradise,waiter,Waiter,3456,active,2022-08-10,65,limited
+7,Sarah Williams,sarah.w@restaurant.com,(555) 678-9012,2,Pasta Paradise,manager,Restaurant Manager,7890,active,2023-01-10,90,full
+8,James Wilson,james.w@restaurant.com,(555) 789-0123,3,Sushi Sensation,chef,Sushi Chef,8901,active,2021-09-15,94,limited
+9,Emily Davis,emily.d@restaurant.com,(555) 890-1234,3,Sushi Sensation,manager,General Manager,9012,active,2022-02-20,88,full

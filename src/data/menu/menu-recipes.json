@@ -1,0 +1,190 @@
+{
+  "menu_item_recipes": [
+    {
+      "id": 1,
+      "menu_item_id": 1,
+      "menu_item_name": "Grilled Chicken Pizza",
+      "components": [
+        {
+          "id": 1,
+          "type": "prep_item",
+          "prep_item_id": 3,
+          "component_name": "Pizza Base Ready",
+          "quantity_required": 1.0,
+          "unit": "pieces",
+          "preparation_notes": "Use room temperature base for easier handling",
+          "order_in_recipe": 1,
+          "is_primary_component": true,
+          "cost_contribution": 3.35
+        },
+        {
+          "id": 2,
+          "type": "raw_material",
+          "raw_material_id": 4,
+          "component_name": "Tomato Sauce",
+          "quantity_required": 0.08,
+          "unit": "liters",
+          "preparation_notes": "Spread evenly, leaving 1cm border",
+          "order_in_recipe": 2,
+          "is_primary_component": false,
+          "cost_contribution": 0.64
+        },
+        {
+          "id": 3,
+          "type": "prep_item",
+          "prep_item_id": 4,
+          "component_name": "Shredded Mozzarella Mix",
+          "quantity_required": 0.15,
+          "unit": "kg",
+          "preparation_notes": "Distribute evenly, avoid overloading",
+          "order_in_recipe": 3,
+          "is_primary_component": false,
+          "cost_contribution": 2.80
+        },
+        {
+          "id": 4,
+          "type": "prep_item",
+          "prep_item_id": 1,
+          "component_name": "Marinated Chicken Breast",
+          "quantity_required": 0.15,
+          "unit": "kg",
+          "preparation_notes": "Grill first, then slice and arrange on pizza",
+          "order_in_recipe": 4,
+          "is_primary_component": true,
+          "cost_contribution": 1.33
+        },
+        {
+          "id": 5,
+          "type": "prep_item",
+          "prep_item_id": 2,
+          "component_name": "Herb Infused Olive Oil",
+          "quantity_required": 0.01,
+          "unit": "liters",
+          "preparation_notes": "Drizzle after baking for finishing touch",
+          "order_in_recipe": 5,
+          "is_primary_component": false,
+          "cost_contribution": 0.13
+        }
+      ],
+      "total_cost": 8.25,
+      "preparation_time_minutes": 8,
+      "cooking_instructions": "1. Preheat oven to 220°C\n2. Spread sauce on base\n3. Add cheese evenly\n4. Arrange grilled chicken pieces\n5. Bake 10-12 minutes until edges golden\n6. Drizzle with herb oil before serving"
+    },
+    {
+      "id": 2,
+      "menu_item_id": 2,
+      "menu_item_name": "Margherita Pizza",
+      "components": [
+        {
+          "id": 6,
+          "type": "prep_item",
+          "prep_item_id": 3,
+          "component_name": "Pizza Base Ready",
+          "quantity_required": 1.0,
+          "unit": "pieces",
+          "preparation_notes": "Use room temperature base",
+          "order_in_recipe": 1,
+          "is_primary_component": true,
+          "cost_contribution": 3.35
+        },
+        {
+          "id": 7,
+          "type": "raw_material",
+          "raw_material_id": 4,
+          "component_name": "Tomato Sauce",
+          "quantity_required": 0.08,
+          "unit": "liters",
+          "preparation_notes": "Spread evenly to edges",
+          "order_in_recipe": 2,
+          "is_primary_component": false,
+          "cost_contribution": 0.64
+        },
+        {
+          "id": 8,
+          "type": "prep_item",
+          "prep_item_id": 4,
+          "component_name": "Shredded Mozzarella Mix",
+          "quantity_required": 0.12,
+          "unit": "kg",
+          "preparation_notes": "Less cheese than meat pizzas",
+          "order_in_recipe": 3,
+          "is_primary_component": false,
+          "cost_contribution": 2.24
+        },
+        {
+          "id": 9,
+          "type": "prep_item",
+          "prep_item_id": 2,
+          "component_name": "Herb Infused Olive Oil",
+          "quantity_required": 0.008,
+          "unit": "liters",
+          "preparation_notes": "Light drizzle after baking",
+          "order_in_recipe": 4,
+          "is_primary_component": false,
+          "cost_contribution": 0.10
+        }
+      ],
+      "total_cost": 6.33,
+      "preparation_time_minutes": 5,
+      "cooking_instructions": "1. Preheat oven to 220°C\n2. Spread sauce evenly on base\n3. Add mozzarella cheese\n4. Bake 10-12 minutes until bubbly\n5. Drizzle with herb oil\n6. Garnish with fresh basil leaves"
+    },
+    {
+      "id": 3,
+      "menu_item_id": 3,
+      "menu_item_name": "Herb Garlic Bread",
+      "components": [
+        {
+          "id": 10,
+          "type": "prep_item",
+          "prep_item_id": 5,
+          "component_name": "Garlic Herb Butter",
+          "quantity_required": 0.04,
+          "unit": "kg",
+          "preparation_notes": "Spread generously on cut surfaces",
+          "order_in_recipe": 1,
+          "is_primary_component": true,
+          "cost_contribution": 0.78
+        }
+      ],
+      "total_cost": 0.78,
+      "preparation_time_minutes": 3,
+      "cooking_instructions": "1. Slice artisan bread diagonally\n2. Spread garlic herb butter on cut surfaces\n3. Wrap in foil\n4. Bake at 180°C for 8-10 minutes\n5. Serve immediately while warm",
+      "note": "Bread cost not included in component costs - sourced as finished ingredient"
+    },
+    {
+      "id": 4,
+      "menu_item_id": 4,
+      "menu_item_name": "Grilled Chicken Breast",
+      "components": [
+        {
+          "id": 11,
+          "type": "prep_item",
+          "prep_item_id": 1,
+          "component_name": "Marinated Chicken Breast",
+          "quantity_required": 0.25,
+          "unit": "kg",
+          "preparation_notes": "Grill to internal temperature of 75°C",
+          "order_in_recipe": 1,
+          "is_primary_component": true,
+          "cost_contribution": 2.52
+        },
+        {
+          "id": 12,
+          "type": "prep_item",
+          "prep_item_id": 2,
+          "component_name": "Herb Infused Olive Oil",
+          "quantity_required": 0.005,
+          "unit": "liters",
+          "preparation_notes": "Drizzle over grilled chicken before serving",
+          "order_in_recipe": 2,
+          "is_primary_component": false,
+          "cost_contribution": 0.06
+        }
+      ],
+      "total_cost": 2.58,
+      "preparation_time_minutes": 5,
+      "cooking_instructions": "1. Remove chicken from marinade\n2. Preheat grill to medium-high\n3. Grill 6-8 minutes each side\n4. Check internal temperature reaches 75°C\n5. Rest for 3 minutes before slicing\n6. Drizzle with herb oil and serve with vegetables",
+      "note": "Vegetable costs not included in component costs"
+    }
+  ]
+}
