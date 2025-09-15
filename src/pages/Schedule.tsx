@@ -555,7 +555,7 @@ const Schedule = () => {
         <Tabs defaultValue="schedule">
           <TabsList>
             <TabsTrigger value="schedule">Schedule</TabsTrigger>
-            <TabsTrigger value="tasks">Tasks</TabsTrigger>
+            {/* <TabsTrigger value="tasks">Tasks</TabsTrigger> */}
             <TabsTrigger value="hours">Staff Hours</TabsTrigger>
             <TabsTrigger value="forecast">Rota Scheduler</TabsTrigger>
             <TabsTrigger value="availability">Staff Availability</TabsTrigger>
